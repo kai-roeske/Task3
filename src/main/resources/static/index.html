@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<title>Insert title here</title>
+</head>
+
+<body>
+	<button id="taskHoler">OKE DENN MA LOS</button>
+	<p id="output"></p>
+	<script type="text/javascript">
+		
+		document.getElementById('taskHoler').addEventListener("click", async () => 	{
+			alert("Der Event ist da");
+			let html = "<ul>";
+			let outputElement = document.getElementById('output');
+			
+			const response = await fetch("/tasks/all");
+			let json = await response.json();
+			
+			for(let task of json){
+				html += "<li>" + task.id + " " + task.priority + " " + task.name + "</li>";
+			}
+			
+			html += "</ul>";
+			
+			outputElement.innerHTML = html;
+		});
+		
+	</script>
+</body>
+
+</html>
