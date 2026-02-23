@@ -11,7 +11,6 @@ import kaokao.model.Task;
 @Service
 public class TaskService {
 
-	
 	private final TaskRepository taskRepo;
 
 	@Inject
