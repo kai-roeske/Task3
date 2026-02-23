@@ -14,7 +14,7 @@ public class TaskService {
 	private final TaskRepository taskRepo;
 
 	@Inject
-	//@Autowired
+	//@Autowired // Autowired ist Spring für Inject
 	public TaskService(TaskRepository taskRepo) {
 		super();
 		this.taskRepo = taskRepo;
